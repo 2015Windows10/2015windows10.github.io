@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="Calculate FC Online market tax, VIP and SVIP reductions, sale profit, and your 11-player salary total.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>BP Desk — FC Online Market Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="BP Desk home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>BP<span class="brand-light">DESK</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#calculator">Calculator</a>
+        <a class="nav-link" href="#salary">Squad salary</a>
+        <a class="nav-link" href="#guide">Tax guide</a>
+      </nav>
+      <div class="server-badge"><span class="live-dot"></span> VIETNAM · GARENA</div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="calculator">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> MARKET TOOLS <span class="eyebrow-muted">/ 01</span></div>
+          <h1>Know your<br><span>real return.</span></h1>
+          <p>Every BP accounted for. Calculate your market tax, benefits, and take-home profit before you sell.</p>
+        </div>
+        <div class="hero-stat" aria-label="Base market tax 40 percent">
+          <span class="hero-stat-label">BASE MARKET TAX</span>
+          <strong>40<span>%</span></strong>
+          <span class="hero-stat-foot"><span class="live-dot"></span> GARENA RATE</span>
+        </div>
+      </section>
+
+      <section class="market-grid" aria-label="Market calculator">
+        <div class="card input-card">
+          <div class="card-heading">
+            <div><span class="step-label">01 — SALE DETAILS</span><h2>Set up your sale</h2></div>
+            <span class="heading-icon" aria-hidden="true">↗</span>
+          </div>
+
+          <label class="field-label" for="sale-price">PLAYER SALE PRICE <span>BP</span></label>
+          <div class="amount-input-wrap">
+            <input id="sale-price" class="amount-input" type="text" inputmode="numeric" autocomplete="off" value="100000000" aria-describedby="sale-hint">
+            <span class="input-currency">BP</span>
+          </div>
+          <p class="field-hint" id="sale-hint">Enter the listing price before market tax.</p>
+
+          <div class="section-divider"><span>YOUR TAX BENEFIT</span><span class="divider-rule"></span></div>
+          <div class="benefit-options" role="radiogroup" aria-label="Membership benefit">
+            <button type="button" class="benefit-option selected" data-tier="none" role="radio" aria-checked="true">
+              <span class="radio-indicator"></span><span class="benefit-name">No benefit</span><span class="benefit-rate">—</span>
+            </button>
+            <button type="button" class="benefit-option" data-tier="vip" role="radio" aria-checked="false">
+              <span class="radio-indicator"></span><span class="benefit-name">VIP</span><span class="benefit-rate">−30%</span>
+            </button>
+            <button type="button" class="benefit-option" data-tier="svip" role="radio" aria-checked="false">
+              <span class="radio-indicator"></span><span class="benefit-name">SVIP</span><span class="benefit-rate">−40%</span>
+            </button>
+          </div>
+          <p class="field-hint benefit-hint">Reduction applies to the 40% base tax.</p>
+
+          <div class="field-row">
+            <div class="field-block">
+              <label class="field-label" for="voucher">VOUCHER REDUCTION <span>%</span></label>
+              <div class="compact-input-wrap"><input id="voucher" type="number" min="0" max="100" step="1" value="0"><span>%</span></div>
+            </div>
+            <div class="field-block">
+              <label class="field-label" for="buy-price">BUY PRICE <span>OPTIONAL</span></label>
+              <div class="compact-input-wrap"><input id="buy-price" type="text" inputmode="numeric" autocomplete="off" placeholder="Add cost"><span>BP</span></div>
+            </div>
+          </div>
+          <button type="button" class="reset-button" id="reset-market"><span aria-hidden="true">↺</span> Reset calculator</button>
+        </div>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="result-topline"><span class="step-label">02 — YOUR BREAKDOWN</span><span class="result-tag"><span class="live-dot"></span> LIVE ESTIMATE</span></div>
+          <div class="receive-label">YOU RECEIVE</div>
+          <div class="receive-amount" id="received">60,000,000</div>
+          <div class="receive-unit">BP AFTER MARKET TAX</div>
+          <div class="result-rule"></div>
+          <div class="result-row"><span>Sale price</span><strong id="result-sale">100,000,000 BP</strong></div>
+          <div class="result-row"><span>Base market tax</span><strong>40%</strong></div>
+          <div class="result-row"><span>Total tax reduction</span><strong class="accent-value" id="result-reduction">0%</strong></div>
+          <div class="result-row"><span>Effective tax rate</span><strong id="result-effective">40%</strong></div>
+          <div class="result-row fee-row"><span>Market tax</span><strong id="result-fee">40,000,000 BP</strong></div>
+          <div class="profit-box" id="profit-box" hidden>
+            <span class="profit-icon" aria-hidden="true">↗</span>
+            <span class="profit-label" id="profit-label">ESTIMATED PROFIT</span>
+            <strong id="result-profit">— BP</strong>
+          </div>
+          <div class="result-note"><span aria-hidden="true">i</span> Fee is rounded down to the nearest whole BP.</div>
+        </div>
+      </section>
+
+      <section class="salary-section" id="salary">
+        <div class="section-title-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> SQUAD TOOLS <span class="eyebrow-muted">/ 02</span></div><h2>Team salary <span>tracker.</span></h2></div>
+          <p>Enter your 11 player salaries<br>to get your squad total.</p>
+        </div>
+        <div class="card salary-card">
+          <div class="salary-inputs" id="salary-inputs" aria-label="Player salaries"></div>
+          <div class="salary-summary"><div><span class="step-label">TOTAL WEEKLY SALARY</span><strong id="salary-total">0 <small>BP</small></strong></div><span class="salary-count" id="salary-count">0 / 11 PLAYERS</span></div>
+        </div>
+      </section>
+
+      <section class="guide-section" id="guide">
+        <div class="guide-heading"><div class="eyebrow"><span class="eyebrow-line"></span> QUICK REFERENCE <span class="eyebrow-muted">/ 03</span></div><h2>Simple tax math.<br><span>No surprises.</span></h2></div>
+        <div class="guide-content">
+          <p class="guide-intro">Membership and voucher benefits reduce your base tax rate. Reductions stack, up to 100% of the tax.</p>
+          <div class="guide-table">
+            <div class="guide-row guide-table-head"><span>BENEFIT</span><span>TAX REDUCTION</span><span>EFFECTIVE TAX*</span></div>
+            <div class="guide-row"><span>No benefit</span><strong>0%</strong><strong>40%</strong></div>
+            <div class="guide-row"><span>VIP</span><strong>30%</strong><strong>28%</strong></div>
+            <div class="guide-row"><span>SVIP</span><strong>40%</strong><strong>24%</strong></div>
+          </div>
+          <p class="guide-footnote">*Before voucher reductions. Example: SVIP + 30% voucher = 70% total reduction and 12% effective tax.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>BP<span class="brand-light">DESK</span></span></a><span>BUILT FOR THE GRIND. <span class="footer-dot">●</span> FC ONLINE · VIETNAM</span><a class="back-top" href="#top">BACK TO TOP ↑</a></footer>
+  </div>
+</body>
+</html>
