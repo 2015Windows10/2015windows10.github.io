@@ -6,7 +6,7 @@ A lightweight calculator for FC Online's Vietnam (Garena) server. This project p
 
 ## Requirements
 
-- Python 3.10 or newer (for the local website server, CLI, and tests)
+- Python 3.10 or newer (or if u lazy just go to that page lmao :/)
 - No third-party Python packages
 - A modern web browser
 
