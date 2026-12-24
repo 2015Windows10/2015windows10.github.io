@@ -23,7 +23,7 @@ If `python` is not recognized on Windows, try `py --version` and use `py` in pla
 From the project root, move into the website folder and start Python's built-in local server:
 
 ```powershell
-cd "C:\Users\YourUsername\Documents\FC Online Market Calc\website"
+cd "C:\Users\YourUsername\Downloads\FC Online Market Calc\website"
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
