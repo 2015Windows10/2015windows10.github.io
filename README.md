@@ -1,9 +1,8 @@
 # FC Online Market Calculator
 
-A lightweight calculator for FC Online's Vietnam (Garena) server. This project is split into two independent parts:
+A lightweight calculator for FC Online's Vietnam (Garena) server. This project provide you :
 
 - `website/` — browser-based market and 11-player salary calculator
-- `python/` — command-line calculator and its tests
 
 ## Requirements
 
@@ -47,37 +46,3 @@ The site calculates market proceeds, tax, and optional profit/loss. Choose No be
 - Market tax is rounded down to a whole BP
 
 For example, SVIP plus a 30% voucher gives a 70% total reduction and a 12% effective tax. On a 100,000,000 BP sale, the fee is 12,000,000 BP and the seller receives 88,000,000 BP.
-
-## Run the command-line calculator
-
-Open a new terminal at the project root, then enter the Python folder:
-
-```powershell
-cd "C:\Users\YourUsername\Documents\FC Online Market Calc\python"
-```
-
-Start the guided CLI:
-
-```powershell
-python fc_online_calc.py
-```
-
-Or calculate directly. The CLI currently supports SVIP and vouchers:
-
-```powershell
-python fc_online_calc.py market 100000000 --svip --voucher 30 --buy-price 65000000
-```
-
-Calculate salaries by passing `--salary` exactly 11 times:
-
-```powershell
-python fc_online_calc.py salary --salary 20 --salary 22 --salary 18 --salary 25 --salary 21 --salary 19 --salary 23 --salary 20 --salary 24 --salary 18 --salary 22
-```
-
-## Run tests
-
-From the `python/` folder:
-
-```powershell
-python -m unittest -v
-```
